@@ -98,25 +98,23 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <div className="p-2 flex gap-2 text-lg">
-          <Link
-            to="/"
-            activeProps={{
-              className: 'font-bold',
-            }}
-            activeOptions={{ exact: true }}
-          >
-            Home
-          </Link>{' '}
-          <div className="ml-auto">
+        <nav>
+          <Link to="/">Home</Link>{' '}
+          <Link to="/leaderboard">Leaderboard</Link>{' '}
+          <Link to="/matches">Matches</Link>{' '}
+          <SignedIn>
+            <Link to="/queue">Queue</Link>{' '}
+            <Link to="/settings/profile">Profile settings</Link>{' '}
+          </SignedIn>
+          <span>
             <SignedIn>
               <UserButton />
             </SignedIn>
             <SignedOut>
               <SignInButton mode="modal" />
             </SignedOut>
-          </div>
-        </div>
+          </span>
+        </nav>
         <hr />
         {children}
         <TanStackRouterDevtools position="bottom-right" />
